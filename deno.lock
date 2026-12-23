@@ -14,7 +14,7 @@
     "jsr:@std/toml@^1.0.11": "1.0.11",
     "jsr:@ts-morph/bootstrap@0.29": "0.29.0",
     "jsr:@ts-morph/common@0.29": "0.29.0",
-    "npm:vite@^8.4.4": "8.4.4"
+    "npm:vite@^8.4.5": "8.4.5"
   },
   "jsr": {
     "@david/code-block-writer@13.0.3": {
@@ -317,8 +317,8 @@
         "picomatch"
       ]
     },
-    "vite@8.4.4": {
-      "integrity": "sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ==",
+    "vite@8.4.5": {
+      "integrity": "sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==",
       "dependencies": [
         "lightningcss",
         "picomatch",
@@ -338,7 +338,7 @@
       "jsr:@deno/dnt@0.44",
       "jsr:@std/assert@^1.0.19",
       "jsr:@std/toml@^1.0.11",
-      "npm:vite@^8.4.4"
+      "npm:vite@^8.4.5"
     ]
   }
 }
