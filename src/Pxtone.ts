@@ -1163,7 +1163,6 @@ export class Pxtone {
     this.#invalidateSongData();
     this.#name = this.#readText(service_get_text_name);
     this.#comment = this.#readText(service_get_text_comment);
-    // Deno-generated Wasm types do not support Multi-Value returns.
     const {
       0: ticksPerBeat,
       1: beatsPerMeasure,
@@ -1171,14 +1170,7 @@ export class Pxtone {
       3: measureCount,
       4: repeatMeasure,
       5: lastMeasure,
-    } = service_get_master(this.#ptr) as unknown as [
-      number,
-      number,
-      number,
-      number,
-      number,
-      number,
-    ];
+    } = service_get_master(this.#ptr);
     this.#ticksPerBeat = ticksPerBeat;
     this.#beatsPerMeasure = beatsPerMeasure;
     this.#beatTempo = beatTempo;
@@ -1318,11 +1310,7 @@ export class Pxtone {
             );
             return;
           }
-          // Deno-generated Wasm types do not support Multi-Value returns.
-          const { 1: written } = service_moo(ptr, bufPtr, chunkBytes) as unknown as [
-            number,
-            number,
-          ];
+          const { 1: written } = service_moo(ptr, bufPtr, chunkBytes);
           const writtenBytes = written >>> 0;
           if (writtenBytes === 0) {
             cleanupAbort();
@@ -1384,12 +1372,11 @@ export class Pxtone {
       const dataPtr = alloc(bytes.length);
       try {
         new Uint8Array(memory.buffer, dataPtr, bytes.length).set(bytes);
-        // Deno-generated Wasm types do not support Multi-Value returns.
         const { 0: samplesPtr, 1: samplesLen } = service_render_noise(
           this.#ptr,
           dataPtr,
           bytes.length,
-        ) as unknown as [number, number];
+        );
         if (!samplesPtr) {
           throw new PxtoneError("Failed to render noise data.", {
             code: PxtoneError.CODE_RENDER_NOISE_FAILED,
@@ -1419,9 +1406,8 @@ export class Pxtone {
     }
   }
 
-  #readText(fn: (svc: number) => unknown): string | null {
-    // Deno-generated Wasm types do not support Multi-Value returns.
-    const { 0: ptr, 1: len } = fn(this.#ptr) as unknown as [number, number];
+  #readText(fn: (svc: number) => [number, number]): string | null {
+    const { 0: ptr, 1: len } = fn(this.#ptr);
     if (!ptr) return null;
     return Pxtone.#sjisDecoder.decode(new Uint8Array(memory.buffer, ptr >>> 0, len >>> 0));
   }
@@ -1430,11 +1416,7 @@ export class Pxtone {
     const count = service_get_unit_count(this.#ptr);
     const units: PxtoneUnit[] = [];
     for (let i = 0; i < count; i++) {
-      // Deno-generated Wasm types do not support Multi-Value returns.
-      const { 0: namePtr, 1: nameLen } = service_get_unit_name(this.#ptr, i) as unknown as [
-        number,
-        number,
-      ];
+      const { 0: namePtr, 1: nameLen } = service_get_unit_name(this.#ptr, i);
       const name = Pxtone.#sjisDecoder.decode(
         new Uint8Array(memory.buffer, namePtr >>> 0, nameLen >>> 0),
       );
@@ -1457,11 +1439,7 @@ export class Pxtone {
     const count = service_get_event_count(this.#ptr);
     const events: PxtoneEvent[] = [];
     for (let i = 0; i < count; i++) {
-      // Deno-generated Wasm types do not support Multi-Value returns.
-      const { 0: tick, 1: unitNo, 2: kind, 3: value } = service_get_event(
-        this.#ptr,
-        i,
-      ) as unknown as [number, number, number, number];
+      const { 0: tick, 1: unitNo, 2: kind, 3: value } = service_get_event(this.#ptr, i);
       events.push(
         // @ts-expect-error: allow private constructor
         new PxtoneEvent(
