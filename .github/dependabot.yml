@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: deno
     directory: "/"
     schedule:
-      interval: daily
+      interval: weekly
       time: "08:00"
       timezone: "Asia/Tokyo"
     cooldown:
@@ -15,7 +15,7 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: daily
+      interval: weekly
       time: "08:00"
       timezone: "Asia/Tokyo"
     cooldown:
